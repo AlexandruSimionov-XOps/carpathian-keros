@@ -1,7 +1,7 @@
 -r requirements.txt
 pytest==9.2.0
-pypdf==7.2.0
-ruff==0.17.6
+pypdf==7.3.1
+ruff==0.17.7
 pip-audit==2.10.1
 pillow==13.0.0  # scripts/build_brand_assets.py
 pyyaml==6.0.4   # tests/unit/test_ci_config.py

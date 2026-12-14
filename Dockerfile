@@ -10,7 +10,7 @@
 # Base image pinned by digest (both stages): a tag can be re-pointed, a digest can't. Dependabot opens PRs to bump it.
 
 # ---------------------------------------------------------------- build: install Python dependencies
-FROM python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e AS build
+FROM python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d AS build
 
 ENV PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
@@ -24,7 +24,7 @@ RUN pip install -r /tmp/requirements.txt \
  && pip uninstall -y pip
 
 # ---------------------------------------------------------------- runtime: what actually runs
-FROM python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e AS runtime
+FROM python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d AS runtime
 
 ARG VERSION=dev
 LABEL org.opencontainers.image.title="Carpathian Keros" \
